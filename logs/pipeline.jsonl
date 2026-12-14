@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-14T19:16:45.473132+00:00", "run_id": "run_1f5343", "step": "validate_data", "status": "SUCCESS", "duration_ms": 0, "details": ""}
+{"timestamp": "2026-12-14T19:16:45.474153+00:00", "run_id": "run_1f5343", "step": "c_feature_compute", "status": "SUCCESS", "duration_ms": 0, "details": ""}
+{"timestamp": "2026-12-14T19:16:45.552243+00:00", "run_id": "run_1f5343", "step": "ml_inference", "status": "SUCCESS", "duration_ms": 78, "details": "Processed 100 rows"}
+{"timestamp": "2026-12-14T19:16:45.567684+00:00", "run_id": "run_1f5343", "step": "sqlite_load", "status": "SUCCESS", "duration_ms": 15, "details": ""}

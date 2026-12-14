@@ -1,0 +1,3 @@
+{"row": 102, "reason": "MISSING_OR_DUPLICATE_KEY", "data": {"server_id": "", "timestamp": "2026-12-14T12:00:00Z", "cpu_pct": "30.0", "ram_mb": "4096", "temp_c": "50.0"}}
+{"row": 103, "reason": "OUT_OF_PHYSICAL_BOUNDS", "data": {"server_id": "srv-01", "timestamp": "2026-12-14T12:01:00Z", "cpu_pct": "-15.0", "ram_mb": "4096", "temp_c": "50.0"}}
+{"row": 104, "reason": "could not convert string to float: 'N/A'", "data": {"server_id": "srv-01", "timestamp": "2026-12-14T12:02:00Z", "cpu_pct": "N/A", "ram_mb": "4096", "temp_c": "50.0"}}

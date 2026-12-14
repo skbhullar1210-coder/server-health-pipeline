@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Server Health AI Monitor</title>
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body style="font-family: sans-serif; max-width: 900px; margin: 40px auto;">
+  <h2>Server CPU & Anomaly Monitor</h2>
+  <canvas id="cpuChart" height="100"></canvas>
+  <h3>Detected Anomalies</h3>
+  <ul id="alerts"></ul>
+  <script>
+    fetch("http://localhost:8000/api/v1/metrics", { headers: { "X-API-Key": "dev-secret-token" } })
+      .then(r => r.json())
+      .then(data => {
+        new Chart(document.getElementById("cpuChart"), {
+          type: "line",
+          data: {
+            labels: data.map(d => d.timestamp.slice(11, 16)),
+            datasets: [
+              { label: "CPU %", data: data.map(d => d.cpu_pct), borderColor: "#2563eb" },
+              { label: "C Rolling Avg", data: data.map(d => d.rolling_cpu), borderColor: "#16a34a" }
+            ]
+          }
+        });
+        const list = document.getElementById("alerts");
+        data.filter(d => d.is_anomaly === 1).forEach(a => {
+          list.innerHTML += `<li><strong>${a.timestamp}</strong> — CPU: ${a.cpu_pct}% | Temp: ${a.temp_c}°C</li>`;
+        });
+      });
+  </script>
+</body>
+</html>
